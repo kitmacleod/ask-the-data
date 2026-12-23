@@ -5,8 +5,16 @@
 	"hostRequirements": { "cpus": 2 },
 	"postCreateCommand": "pip install --user -e '.[dev]'",
 	"secrets": {
+		"CLOUDFLARE_ACCOUNT_ID": {
+			"description": "Your Cloudflare account ID, shown on the Workers AI page under Use REST API.",
+			"documentationUrl": "https://developers.cloudflare.com/workers-ai/get-started/rest-api/"
+		},
+		"CLOUDFLARE_API_TOKEN": {
+			"description": "A Workers AI API token, made on the same page.",
+			"documentationUrl": "https://developers.cloudflare.com/workers-ai/get-started/rest-api/"
+		},
 		"ANTHROPIC_API_KEY": {
-			"description": "Claude API key, needed from stage 2. Leave empty for now. Use a key with a low spending limit.",
+			"description": "Only for --model claude-haiku. Leave empty until you have Claude API credits.",
 			"documentationUrl": "https://platform.claude.com/settings/keys"
 		}
 	},
