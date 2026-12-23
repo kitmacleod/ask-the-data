@@ -1,0 +1,296 @@
+{
+ "q01": {
+  "q5": 218.0,
+  "q95": 7.578000000000024,
+  "first": "1883-01-01",
+  "last": "2025-09-30"
+ },
+ "q02": {
+  "gauged": {
+   "lowest_day": 0.01,
+   "first_on": "1976-08-27",
+   "last_on": "1976-10-11",
+   "days": 19,
+   "lowest_month": "1976-09-01",
+   "lowest_month_mean": 0.688
+  },
+  "naturalised": {
+   "lowest_day": 7.37,
+   "first_on": "1934-07-09",
+   "last_on": "1934-07-09",
+   "days": 1,
+   "lowest_month": "1921-07-01",
+   "lowest_month_mean": 10.76
+  }
+ },
+ "q03": {
+  "driest": [
+   [
+    1921,
+    403.7
+   ],
+   [
+    1973,
+    542.1
+   ],
+   [
+    1996,
+    551.1
+   ],
+   [
+    1964,
+    556.5
+   ],
+   [
+    2011,
+    566.1
+   ],
+   [
+    1990,
+    569.4
+   ],
+   [
+    2005,
+    569.5
+   ]
+  ],
+  "first": 1891,
+  "last": 2025,
+  "average": 735.8518518518518
+ },
+ "q04": {
+  "top5": [
+   [
+    "1947-03-21",
+    604.192
+   ],
+   [
+    "1946-02-10",
+    559.709
+   ],
+   [
+    "2000-11-02",
+    552.0
+   ],
+   [
+    "1960-12-06",
+    548.065
+   ],
+   [
+    "2020-02-26",
+    534.663
+   ]
+  ],
+  "record": [
+   "1924-06-01",
+   "2024-12-10",
+   102
+  ],
+  "rejected": null
+ },
+ "q05": {
+  "p": 0.37627999368748777,
+  "sen_slope_per_decade": 2.9496666666666633,
+  "n": 102,
+  "years": [
+   1923,
+   2024
+  ],
+  "years_unique": true
+ },
+ "q06": {
+  "checked": 678,
+  "complete": 642,
+  "believable": [
+   [
+    89003,
+    "Orchy at Glen Orchy",
+    2549.455222929936,
+    2680.9
+   ],
+   [
+    93001,
+    "Carron at New Kelso",
+    2271.9149608127723,
+    2548.8
+   ],
+   [
+    93002,
+    "Ling at Killilan",
+    2053.744196341188,
+    2355.4
+   ],
+   [
+    92004,
+    "Aline at Craigendarroch",
+    1950.7963005780348,
+    2372.5
+   ],
+   [
+    15016,
+    "Tay at Kenmore",
+    1945.9974518222666,
+    2015.6
+   ],
+   [
+    94001,
+    "Ewe at Poolewe",
+    1812.3791684425298,
+    2254.1
+   ],
+   [
+    96004,
+    "Strathmore at Allnabad",
+    1773.4743771428573,
+    1846.9
+   ],
+   [
+    57006,
+    "Rhondda at Trehafod",
+    1761.7363816942552,
+    2164.0
+   ],
+   [
+    15024,
+    "Dochart at Killin",
+    1752.7957154811716,
+    2466.5
+   ],
+   [
+    73010,
+    "Leven at Newby Bridge",
+    1730.0893408906882,
+    2403.9
+   ]
+  ],
+  "more_runoff_than_rain": [
+   [
+    27060,
+    "Kyle at Newton On Ouse",
+    1906.4964200477327,
+    502.7
+   ],
+   [
+    60006,
+    "Gwili at Glangwili",
+    1779.2655567567567,
+    1544.4
+   ]
+  ]
+ },
+ "q07": {
+  "first": "1969-09-18",
+  "last": "2025-09-30",
+  "missing_days": 200,
+  "complete_pct": 99.02281721796062,
+  "gaps": 9,
+  "longest": [
+   [
+    184,
+    "1991-06-30",
+    "1992-01-01"
+   ],
+   [
+    6,
+    "2004-08-01",
+    "2004-08-08"
+   ],
+   [
+    2,
+    "1979-09-18",
+    "1979-09-21"
+   ]
+  ]
+ },
+ "q08": {
+  "mean_flow": 62.067007939405,
+  "runoff_mm": 452.89599681849717,
+  "rain_mm": 978.34,
+  "ratio": 0.46292290698376554,
+  "area": 4325.0
+ },
+ "q09": {
+  "last_daily": [
+   "2025-09-30",
+   7.539
+  ],
+  "last_monthly": [
+   "2025-09-01",
+   9.679
+  ]
+ },
+ "q10": [
+  [
+   8004,
+   "Avon at Delnashaugh"
+  ],
+  [
+   8018,
+   "Avon at Tomintoul"
+  ],
+  [
+   17005,
+   "Avon at Polmonthill"
+  ],
+  [
+   43001,
+   "Avon at Ringwood"
+  ],
+  [
+   43003,
+   "Avon at East Mills Total"
+  ],
+  [
+   43005,
+   "Avon at Amesbury"
+  ],
+  [
+   43021,
+   "Avon at Knapp Mill"
+  ],
+  [
+   46008,
+   "Avon at Loddiswell"
+  ],
+  [
+   53001,
+   "Avon at Melksham"
+  ],
+  [
+   53003,
+   "Avon at Bath St James"
+  ],
+  [
+   53008,
+   "Avon at Great Somerford"
+  ],
+  [
+   53018,
+   "Avon at Bathford"
+  ],
+  [
+   53022,
+   "Avon at Bath ultrasonic"
+  ],
+  [
+   54002,
+   "Avon at Evesham"
+  ],
+  [
+   54019,
+   "Avon at Stareton"
+  ],
+  [
+   54089,
+   "Avon at Bredon"
+  ],
+  [
+   54102,
+   "Avon at Lilbourne"
+  ],
+  [
+   54114,
+   "Avon at Warwick"
+  ]
+ ]
+}

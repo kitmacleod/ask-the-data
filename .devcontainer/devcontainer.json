@@ -1,0 +1,22 @@
+{
+	"name": "Ask the data",
+	"image": "mcr.microsoft.com/devcontainers/python:3-3.13-bookworm",
+	// 2 cores is the smallest Codespaces machine, and uses the free allowance slowest
+	"hostRequirements": { "cpus": 2 },
+	"postCreateCommand": "pip install --user -e '.[dev]'",
+	"secrets": {
+		"ANTHROPIC_API_KEY": {
+			"description": "Claude API key, needed from stage 2. Leave empty for now. Use a key with a low spending limit.",
+			"documentationUrl": "https://platform.claude.com/settings/keys"
+		}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": ["ms-python.python"],
+			"settings": {
+				"python.testing.pytestEnabled": true,
+				"python.testing.pytestArgs": ["tests"]
+			}
+		}
+	}
+}
