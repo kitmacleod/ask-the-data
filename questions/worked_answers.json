@@ -1,0 +1,204 @@
+{
+ "q01": {
+  "mean": 65.8019343844103,
+  "q95": 7.578000000000024,
+  "first": "1883-01-01",
+  "last": "2025-09-30"
+ },
+ "q02": {
+  "gauged_min": 0.01,
+  "gauged_min_first": "1976-08-27",
+  "gauged_min_days": 19,
+  "naturalised_min": 8.11,
+  "naturalised_min_first": "1976-08-21",
+  "aug_gauged": 1.9116129032258065,
+  "aug_naturalised": 11.043870967741936
+ },
+ "q03": {
+  "gauged_1976": 2.8704347826086956,
+  "naturalised_1976": 13.585434782608695,
+  "gauged_2022": 8.70220652173913,
+  "naturalised_2022": 22.828260869565216
+ },
+ "q04": {
+  "top5": [
+   [
+    "1947-03-21",
+    604.192
+   ],
+   [
+    "1946-02-10",
+    559.709
+   ],
+   [
+    "2000-11-02",
+    552.0
+   ],
+   [
+    "1960-12-06",
+    548.065
+   ],
+   [
+    "2020-02-26",
+    534.663
+   ]
+  ],
+  "record": [
+   "1924-06-01",
+   "2024-12-10",
+   102
+  ],
+  "rejected": null
+ },
+ "q05": {
+  "p": 0.37627999368748777,
+  "sen_slope_per_decade": 2.9496666666666633,
+  "n": 102,
+  "years": [
+   1923,
+   2024
+  ],
+  "years_unique": true
+ },
+ "q06": [
+  [
+   26009,
+   "West Beck at Snakeholme Lock",
+   0.98,
+   97.468
+  ],
+  [
+   26006,
+   "Elmswell Beck at Little Driffield",
+   0.97,
+   99.88
+  ],
+  [
+   39019,
+   "Lambourn at Shaw",
+   0.97,
+   100.0
+  ],
+  [
+   42016,
+   "Itchen at Easton",
+   0.97,
+   97.974
+  ],
+  [
+   42024,
+   "Test at Chilbolton Total",
+   0.97,
+   98.964
+  ],
+  [
+   26001,
+   "West Beck at Wansford Bridge",
+   0.96,
+   98.791
+  ]
+ ],
+ "q07": {
+  "first": "1969-09-18",
+  "last": "2025-09-30",
+  "missing_days": 200,
+  "complete_pct": 99.02281721796062,
+  "gaps": 9,
+  "longest": [
+   184,
+   "1991-06-30",
+   "1992-01-01"
+  ]
+ },
+ "q08": {
+  "mean_flow": 62.067007939405,
+  "runoff_mm": 452.89599681849717,
+  "rain_mm": 978.34,
+  "ratio": 0.46292290698376554,
+  "area": 4325.0
+ },
+ "q09": {
+  "last_daily": [
+   "2025-09-30",
+   7.539
+  ],
+  "last_monthly": [
+   "2025-09-01",
+   9.679
+  ]
+ },
+ "q10": [
+  [
+   8004,
+   "Avon at Delnashaugh"
+  ],
+  [
+   8018,
+   "Avon at Tomintoul"
+  ],
+  [
+   17005,
+   "Avon at Polmonthill"
+  ],
+  [
+   43001,
+   "Avon at Ringwood"
+  ],
+  [
+   43003,
+   "Avon at East Mills Total"
+  ],
+  [
+   43005,
+   "Avon at Amesbury"
+  ],
+  [
+   43021,
+   "Avon at Knapp Mill"
+  ],
+  [
+   46008,
+   "Avon at Loddiswell"
+  ],
+  [
+   53001,
+   "Avon at Melksham"
+  ],
+  [
+   53003,
+   "Avon at Bath St James"
+  ],
+  [
+   53008,
+   "Avon at Great Somerford"
+  ],
+  [
+   53018,
+   "Avon at Bathford"
+  ],
+  [
+   53022,
+   "Avon at Bath ultrasonic"
+  ],
+  [
+   54002,
+   "Avon at Evesham"
+  ],
+  [
+   54019,
+   "Avon at Stareton"
+  ],
+  [
+   54089,
+   "Avon at Bredon"
+  ],
+  [
+   54102,
+   "Avon at Lilbourne"
+  ],
+  [
+   54114,
+   "Avon at Warwick"
+  ]
+ ]
+}
