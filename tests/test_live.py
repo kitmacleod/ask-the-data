@@ -24,22 +24,26 @@ def natural():
 
 
 def test_q01(gauged):
-    assert gauged.values.mean() == pytest.approx(A["q01"]["mean"])
+    assert nt.exceedance_flow(gauged, 5) == pytest.approx(A["q01"]["q5"])
     assert nt.exceedance_flow(gauged, 95) == pytest.approx(A["q01"]["q95"])
 
 
-def test_q02(gauged, natural):
-    g, n = (r.between("1976-01-01", "1976-12-31").values for r in (gauged, natural))
-    assert (g.min(), str(g.idxmin().date())) == (A["q02"]["gauged_min"], A["q02"]["gauged_min_first"])
-    assert (n.min(), str(n.idxmin().date())) == (A["q02"]["naturalised_min"], A["q02"]["naturalised_min_first"])
-    assert nt.period_mean(gauged, "1976-08-01", "1976-08-31") == pytest.approx(A["q02"]["aug_gauged"])
-    assert nt.period_mean(natural, "1976-08-01", "1976-08-31") == pytest.approx(A["q02"]["aug_naturalised"])
+@pytest.mark.parametrize("name", ["gauged", "naturalised"])
+def test_q02(gauged, natural, name):
+    v, a = (gauged if name == "gauged" else natural).values, A["q02"][name]
+    low = v[v == v.min()]
+    assert (v.min(), len(low)) == (a["lowest_day"], a["days"])
+    assert [str(d.date()) for d in (low.index[0], low.index[-1])] == [a["first_on"], a["last_on"]]
+    monthly = v.resample("MS").mean()
+    assert str(monthly.idxmin().date()) == a["lowest_month"]
+    # NRFA publishes monthly means to four significant figures
+    assert monthly.min() == pytest.approx(a["lowest_month_mean"], rel=0.001)
 
 
-@pytest.mark.parametrize("year", [1976, 2022])
-def test_q03(gauged, natural, year):
-    for name, r in (("gauged", gauged), ("naturalised", natural)):
-        assert nt.period_mean(r, f"{year}-06-01", f"{year}-08-31") == pytest.approx(A["q03"][f"{name}_{year}"])
+def test_q03():
+    totals = nt.annual_totals(nt.catchment_rainfall(39001))
+    assert [totals.index.min(), totals.index.max()] == [A["q03"]["first"], A["q03"]["last"]]
+    assert [[y, pytest.approx(v)] for y, v in totals.nsmallest(7).items()] == A["q03"]["driest"]
 
 
 def test_q04_q05():
@@ -53,9 +57,13 @@ def test_q04_q05():
 
 
 def test_q06():
-    s = nt.find_stations(min_area=100, min_complete=95).sort_values("gdf-base-flow-index", ascending=False)
-    assert s.index[0] == A["q06"][0][0]
-    assert set(s.index[:5]) == {r[0] for r in A["q06"][:5]}
+    """The worked answer checked every station; the library's shortcut must agree."""
+    t = nt.largest_runoff(2024)
+    for believable, key in ((True, "believable"), (False, "more_runoff_than_rain")):
+        part = t[t["believable"] == believable]
+        assert list(part.index) == [r[0] for r in A["q06"][key]]
+        assert list(part["runoff_mm"]) == pytest.approx([r[2] for r in A["q06"][key]])
+        assert list(part["rain_mm"]) == pytest.approx([r[3] for r in A["q06"][key]])
 
 
 def test_q07():

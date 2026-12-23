@@ -96,6 +96,46 @@ def test_n_day_minimum_does_not_bridge_a_gap():
     assert m.iloc[0] > 1
 
 
+def test_annual_totals_skip_incomplete_years():
+    v = [1.0] * (366 + 365 + 100)
+    v[400] = math.nan
+    assert nt.annual_totals(rec(v, data_type="cdr")).to_dict() == {2000: 366}
+
+
+def test_asking_for_a_period_shows_days_missing_at_its_ends(monkeypatch):
+    reply = {"station": {"id": 1, "name": "T"}, "data-type": {"id": "gdf", "units": "m3/s"},
+             "data-stream": ["2000-01-02", 1, 2]}
+    asked = {}
+    monkeypatch.setattr(nt.data, "_client", lambda: type("C", (), {"get": lambda s, *a, **k: asked.update(k) or reply})())
+    r = nt.daily_flow(1, start="2000-01-01", end="2000-01-05")
+    assert asked["date-range"] == "2000-01-01/2000-01-05"
+    assert len(r.values) == 5 and r.missing == 3
+    with pytest.raises(ValueError, match="both"):
+        nt.daily_flow(1, start="2000-01-01")
+
+
+def test_largest_runoff(monkeypatch):
+    # Area 86.4 km2, so 1 m3/s for a day is 1 mm. id: (usual flow, flow this year, rain a day, days missing)
+    made_up = {1: (5, 5, 6, 0), 2: (4, 4.5, 2, 0), 3: (3, 4, 5, 0), 4: (2.9, 9, 9, 1), 5: (2.8, 3, 5, 0), 6: (1, 1, 5, 0)}
+    table = pd.DataFrame({"gdf-mean-flow": {k: v[0] for k, v in made_up.items()}, "catchment-area": 86.4,
+                          "gdf-start-date": "1990-01-01", "gdf-end-date": "2001-09-30"})
+    asked = []
+
+    def flow(sid, start, end):
+        asked.append(sid)
+        _, q, _, gone = made_up[sid]
+        return rec([math.nan] * gone + [float(q)] * (365 - gone), start=start)
+
+    monkeypatch.setattr(nt.stats, "find_stations", lambda **k: table)
+    monkeypatch.setattr(nt.stats, "daily_flow", flow)
+    monkeypatch.setattr(nt.stats, "catchment_rainfall", lambda sid, start, end: rec([float(made_up[sid][2])] * 365, start=start))
+    t = nt.largest_runoff(2000, n=2)
+    assert list(t.index) == [1, 2, 3] and list(t["believable"]) == [True, False, True]
+    assert t.at[1, "runoff_mm"] == pytest.approx(5 * 365)
+    assert t.attrs["incomplete"] == [4]
+    assert 6 not in asked  # too dry on average to make the list
+
+
 def test_trend():
     up = nt.trend(pd.Series(range(30), index=range(1990, 2020), dtype=float))
     assert up.per_decade == pytest.approx(10) and up.significant

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import pandas as pd
 from scipy import stats as sps
 
-from .data import Incomplete, daily_flow, station
+from .data import Incomplete, NoData, catchment_rainfall, daily_flow, find_stations, station
 
 
 def water_year(index):
@@ -46,6 +46,17 @@ def annual_minima(record, days=7, min_complete=98):
             # Skip windows that began in the previous year
             out[year] = smooth[v.index[days - 1:]].min()
     return pd.Series(out, dtype=float, name=f"{days}-day minimum")
+
+
+def annual_totals(record, min_complete=100):
+    """Total for each calendar year, skipping years with too much missing.
+    For rainfall, not flow: adding up flows in m3/s gives nothing meaningful."""
+    out = {}
+    for year, v in record.values.groupby(record.values.index.year):
+        in_year = 366 if pd.Timestamp(year, 1, 1).is_leap_year else 365
+        if 100 * v.notna().sum() / in_year >= min_complete:
+            out[year] = v.sum()
+    return pd.Series(out, dtype=float, name="annual total")
 
 
 @dataclass
@@ -89,6 +100,53 @@ def trend(yearly):
 def runoff_mm(mean_flow, days, area_km2):
     """Depth of water in mm over the catchment, from a mean flow in m3/s."""
     return mean_flow * 86400 * days / (area_km2 * 1e6) * 1000
+
+
+def largest_runoff(start_year, n=10, min_area=100, margin=1.5):
+    """Catchments with the most runoff (mm) in the water year starting in start_year.
+
+    Returns a table, largest first, holding `n` believable catchments and any
+    others that rank among them but have more runoff than rainfall. Those have
+    believable = False: the usual cause is a gauge reading too high, so check
+    the station before quoting them.
+
+    Checking every station would take hundreds of requests, so this starts with
+    the wettest on average and stops once a station would need more than `margin`
+    times its average runoff to make the list. Stations with any day missing in
+    the year are left out, and listed in table.attrs["incomplete"].
+    """
+    start, end = f"{start_year}-10-01", f"{start_year + 1}-09-30"
+    days = (pd.Timestamp(end) - pd.Timestamp(start)).days + 1
+    s = find_stations(min_area=min_area)
+    # Published end dates can lag the daily record by months, so allow a year
+    s = s[(s["gdf-end-date"].fillna("") >= str(start_year - 1)) & (s["gdf-start-date"].fillna("9999") <= start)]
+    usual = (s["gdf-mean-flow"] * 86400 * 365.25 / (s["catchment-area"] * 1000)).dropna().sort_values(ascending=False)
+    rows, incomplete, cut = [], [], 0.0
+    for sid, average in usual.items():
+        if average * margin < cut:
+            break
+        try:
+            flow = daily_flow(sid, start=start, end=end)
+        except NoData:
+            incomplete.append(sid)
+            continue
+        if flow.missing:
+            incomplete.append(sid)
+            continue
+        area = s.at[sid, "catchment-area"]
+        depth = runoff_mm(flow.values.mean(), days, area)
+        if depth <= cut:
+            continue
+        rain = float(catchment_rainfall(sid, start=start, end=end).values.sum(min_count=days))
+        rows.append({"id": sid, "name": flow.name, "area_km2": area, "runoff_mm": depth, "rain_mm": rain,
+                     "believable": depth <= rain})
+        good = sorted((r["runoff_mm"] for r in rows if r["believable"]), reverse=True)
+        cut = good[n - 1] if len(good) >= n else 0.0
+    columns = ["id", "name", "area_km2", "runoff_mm", "rain_mm", "believable"]
+    t = pd.DataFrame(rows, columns=columns).set_index("id").sort_values("runoff_mm", ascending=False)
+    t = t[t["runoff_mm"] >= cut]
+    t.attrs["incomplete"] = incomplete
+    return t
 
 
 def compare_with_published(station_id, tolerance=0.01):

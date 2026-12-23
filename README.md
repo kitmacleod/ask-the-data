@@ -13,7 +13,7 @@ Nothing is installed on your own computer.
 3. In the terminal, run:
 
        pytest            # offline tests, a few seconds
-       pytest -m live    # tests against the NRFA API, under a minute
+       pytest -m live    # tests against the NRFA API, about two minutes
 
 4. When you finish, stop the codespace from https://github.com/codespaces so it doesn't use up the free allowance.
 
@@ -40,6 +40,7 @@ Example:
 - **Gauged or naturalised.** The summary always names the series.
 - **Quality flags.** Estimated and suspect values are kept and counted.
 - **Rejected peaks.** Annual maxima that NRFA rejects are left out and listed.
+- **Impossible runoff.** `largest_runoff` marks catchments whose runoff is more than their rainfall.
 - **Mismatched periods.** NRFA's published statistics can stop before the daily record. `compare_with_published` uses NRFA's period.
 - **Dates outside the record.** These raise `NoData`, never an empty or zero answer.
 

@@ -124,31 +124,37 @@ class AnnualMaxima:
                 f"from {y.min()} to {y.max()} (year in which each starts){left_out}")
 
 
-def _series(station_id, data_type):
+def _series(station_id, data_type, start=None, end=None):
+    period = {"date-range": f"{start}/{end}"} if start else {}
     reply = _client().get("time-series", format="json-object", station=int(station_id),
-                          **{"data-type": data_type}, dates="false", flags="true")
+                          **{"data-type": data_type}, dates="false", flags="true", **period)
     values, flags = parse_stream(reply["data-stream"])
     name = reply["station"]["name"]
     if values.empty:
-        raise NoData(f"{name} ({station_id}) has no {KINDS[data_type]}")
+        raise NoData(f"{name} ({station_id}) has no {KINDS[data_type]}" + (f" for {start} to {end}" if start else ""))
     return name, reply["data-type"]["units"], values, flags
 
 
-def _daily(station_id, data_type):
-    name, units, values, flags = _series(station_id, data_type)
-    idx = pd.date_range(values.index[0], values.index[-1])
+def _daily(station_id, data_type, start=None, end=None):
+    if (start is None) != (end is None):
+        raise ValueError("Give both start and end, or neither")
+    name, units, values, flags = _series(station_id, data_type, start, end)
+    idx = pd.date_range(start or values.index[0], end or values.index[-1])
     return Record(int(station_id), name, data_type, units, values.reindex(idx), flags.reindex(idx, fill_value=""))
 
 
-def daily_flow(station_id, naturalised=False):
+def daily_flow(station_id, naturalised=False, start=None, end=None):
     """Daily mean flow. Gauged is what was measured; naturalised removes the
-    estimated effect of abstractions, discharges and similar influences."""
-    return _daily(station_id, "ndf" if naturalised else "gdf")
+    estimated effect of abstractions, discharges and similar influences.
+
+    With start and end (YYYY-MM-DD), only that period is downloaded, and days
+    without data in it count as missing."""
+    return _daily(station_id, "ndf" if naturalised else "gdf", start, end)
 
 
-def catchment_rainfall(station_id):
+def catchment_rainfall(station_id, start=None, end=None):
     """Daily rainfall averaged over the station's catchment, in mm."""
-    return _daily(station_id, "cdr")
+    return _daily(station_id, "cdr", start, end)
 
 
 def annual_maxima(station_id):
